@@ -30,7 +30,8 @@ pub fn status(id: u32, mark: &Mark, end: Option<End>) -> io::Result<Status> {
         return Ok(Status::Gone);
     }
     if end.is_some() {
-        let ended = open(id, co::PROCESS::TERMINATE).and_then(|other| {
+        // To ask for its number, `open` needs `LOOK` too.
+        let ended = open(id, LOOK | co::PROCESS::TERMINATE).and_then(|other| {
             other.map_or(Ok(()), |other| other.TerminateProcess(1).map_err(error))
         });
         if let Err(error) = ended {
