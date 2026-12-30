@@ -1,0 +1,36 @@
+[package]
+name = "sameproc"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Saves which process it was, and not only its number, to know later if that same process is still running, and to end it without ending another one"
+authors = ["Fernando Dilland"]
+license = "MIT"
+repository = "https://github.com/fernandodilland/sameproc"
+documentation = "https://docs.rs/sameproc"
+readme = "README.md"
+keywords = ["pid", "process", "pidfile", "daemon", "kill"]
+categories = ["os", "development-tools"]
+exclude = [".github/", "docs/"]
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rustix = { version = "1.1", features = ["event", "fs", "process"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+rustix = { version = "1.1", features = ["process"] }
+
+[target.'cfg(windows)'.dependencies]
+winsafe = { version = "0.0.29", features = ["kernel"] }
+
+[dev-dependencies]
+proptest = "1"
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+signal-hook = { version = "0.4", default-features = false }
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
